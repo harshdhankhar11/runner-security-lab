@@ -1,0 +1,48 @@
+networks:
+  opspulse-network:
+    driver: bridge
+    name: opspulse-bridge
+
+volumes:
+  dbdata:
+    name: opspulse-dbdata
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: mongodb
+    restart: unless-stopped
+    volumes:
+      - dbdata:/data/db
+    networks:
+      - opspulse-network
+
+  opspulse-api:
+    build:
+      # Use the workspace root to access the parent POM for multi-module Maven build
+      context: ../
+      dockerfile: opspulse-api/Dockerfile
+    container_name: opspulse-api
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+    environment:
+      - SPRING_DATA_MONGODB_URI=mongodb://mongodb:27017/opspulse
+      - GITHUB_WEBHOOK_SECRET=changeme_in_production
+    networks:
+      - opspulse-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: opspulse-nginx
+    restart: unless-stopped
+    depends_on:
+      - opspulse-api
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      # Mount the compiled React UI dist folder directly to Nginx html dir
+      - ../opspulse-ui/dist:/usr/share/nginx/html:ro
+    networks:
+      - opspulse-network

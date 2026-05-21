@@ -1,0 +1,8 @@
+com\opspulse\repository\DeploymentRepository.class
+com\opspulse\model\DeploymentRecord$DeploymentRecordBuilder.class
+com\opspulse\controller\WebhookController.class
+com\opspulse\model\DeploymentRecord.class
+com\opspulse\service\OrchestrationService.class
+com\opspulse\controller\DashboardController.class
+com\opspulse\model\Status.class
+com\opspulse\OpsPulseApplication.class

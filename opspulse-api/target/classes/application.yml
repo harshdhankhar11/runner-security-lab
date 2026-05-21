@@ -1,0 +1,43 @@
+server:
+  # Configure Spring Boot Server Port to 8080
+  port: 8080
+
+spring:
+  # Configure MongoDB connection details
+  data:
+    mongodb:
+      # mapping to a service named 'mongodb' on port 27017
+      host: mongodb
+      port: 27017
+      # database name 'opspulse'
+      database: opspulse
+      
+  application:
+    name: opspulse-api
+
+# Custom application section
+opspulse:
+  # GitHub webhook secret properties
+  github:
+    webhook:
+      secret: ${GITHUB_WEBHOOK_SECRET:placeholder_github_secret}
+      
+  # Status monitoring interval (60 seconds)
+  monitoring:
+    interval-seconds: 60
+    
+  # Docker Hub repository credentials placeholders
+  dockerhub:
+    username: ${DOCKERHUB_USERNAME:placeholder_user}
+    password: ${DOCKERHUB_PASSWORD:placeholder_password}
+    repository: ${DOCKERHUB_REPO:placeholder_repo}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Enable Spring Actuator endpoints for '/health' and '/info'
+        include: "health,info"
+  endpoint:
+    health:
+      show-details: always
