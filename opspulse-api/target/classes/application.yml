@@ -6,8 +6,8 @@ spring:
   # Configure MongoDB connection details
   data:
     mongodb:
-      # mapping to a service named 'mongodb' on port 27017
-      host: mongodb
+      # default to localhost for local dev (docker-compose overrides this)
+      host: localhost
       port: 27017
       # database name 'opspulse'
       database: opspulse
